@@ -26,6 +26,7 @@ export const systems = [
   [15, "P", "Phosphorus", "HIS", 3, "his"],
   [16, "S", "Sulfur", "HIS", 3, "his"],
   [17, "Cl", "Chlorine", "EMR", 3, "emr"],
+  [18, "Ar", "Argon", "HIS", 0, "his"],
 ].map(([number, symbol, alias, category, status, related]) => {
   const id = String(number).padStart(2, "0");
   return {
@@ -330,7 +331,7 @@ export const articles = [
       ],
       [
         "Why we are working with multiple software systems",
-        "Our software directory covers 17 projects in five categories spanning hospital operations, electronic records, laboratories, medical imaging and health data exchange. The directory includes systems at different stages of preparation. An entry identifies a software environment of interest. It does not imply that the environment is connected to a running benchmark.",
+        `Our software directory covers ${systems.length} projects in five categories spanning hospital operations, electronic records, laboratories, medical imaging and health data exchange. The directory includes systems at different stages of preparation. An entry identifies a software environment of interest. It does not imply that the environment is connected to a running benchmark.`,
         "The research value of this range is the opportunity to test whether an agent’s performance carries over when the software changes. In one system, the status of a pending test may appear alongside the order. In another, the agent may have to reconcile the order list with a separate results view. Both interfaces can support the same clinical task while placing different demands on the agent.",
         "We plan to compare these configurations using matched synthetic cases. Before attributing a performance difference to the interface, we would verify that the agent has equivalent permissions, access to the same evidence and the same responsibility for the outcome. If one system withholds a result that the other exposes, the comparison measures a difference in information access as well.",
       ],

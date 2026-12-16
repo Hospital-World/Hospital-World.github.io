@@ -9,15 +9,18 @@ import {
   systemCounts,
   articles,
 } from "./src/content.js";
-assert.equal(Object.keys(routes).length, 35);
-assert.equal(systems.length, 17);
-assert.deepEqual(systemCounts, { HIS: 11, EMR: 3, LIS: 1, PACS: 1, FHIR: 1 });
+assert.equal(Object.keys(routes).length, 36);
+assert.equal(systems.length, 18);
+assert.deepEqual(systemCounts, { HIS: 12, EMR: 3, LIS: 1, PACS: 1, FHIR: 1 });
+const catalog = fs.readFileSync("dist/software/index.html", "utf8");
+assert.ok(catalog.includes(`All<span>${systems.length}</span>`));
 for (const system of systems) {
   assert.equal(
     system.name,
     system.category + " " + String(system.number).padStart(2, "0"),
   );
   assert.equal(routes["software/" + system.slug], system.name);
+  assert.ok(catalog.includes(`href="./software/${system.slug}/"`));
   assert.ok(!Object.hasOwn(system, "tech"));
   const detail = fs.readFileSync(
     "dist/software/" + system.slug + "/index.html",
@@ -48,14 +51,14 @@ for (const article of articles) {
 assert.equal(benchmarks.length, 4);
 assert.deepEqual(
   [0, 1, 2, 3].map((id) => systems.filter((s) => s.status === id).length),
-  [1, 1, 12, 3],
+  [2, 1, 12, 3],
 );
 for (const item of [...systems, ...articles]) {
   for (const id of item.related)
     assert.ok(benchmarks.some((b) => b.slug === id));
 }
 for (const key of ["symbol", "number", "slug"])
-  assert.equal(new Set(systems.map((s) => s[key])).size, 17);
+  assert.equal(new Set(systems.map((s) => s[key])).size, systems.length);
 const forbidden = /src\/links\.json|git@github/i;
 for (const b of benchmarks)
   for (const r of b.results)
@@ -87,6 +90,12 @@ for (const route of ["", "data/"]) {
   assert.doesNotMatch(page, /Desktop\/dashboard|patient_id|relative_path/);
 }
 const home = fs.readFileSync("dist/index.html", "utf8");
+assert.ok(home.includes(`<strong>${systems.length}</strong> systems across`));
+for (const [category, count] of Object.entries(systemCounts)) {
+  assert.ok(catalog.includes(`${category}<span>${count}</span>`));
+  const unit = count === 1 ? "system" : "systems";
+  assert.ok(home.includes(`aria-label="${category}, ${count} ${unit}"`));
+}
 assert.equal(evaluationAreas.length, 4);
 assert.equal(home.split('class="bench"').length - 1, 4);
 for (const area of evaluationAreas) {
@@ -154,7 +163,7 @@ assert.equal((comparison.match(/scope="row"/g) || []).length, 8);
 const redirects = files.filter((f) =>
   /^(saas|systems|research)\/.*index\.html$/.test(f),
 );
-assert.equal(redirects.length, 39);
+assert.equal(redirects.length, 2 * (systems.length + 1) + articles.length + 1);
 assert.equal(
   files.filter((f) => f.endsWith(".html")).length,
   Object.keys(routes).length + redirects.length,
@@ -218,5 +227,5 @@ for (const f of files.filter((f) => /\.(html|js|svg|css)$/.test(f))) {
   );
 }
 console.log(
-  "Validated 35 routes, internal links, project statuses and public build",
+  `Validated ${Object.keys(routes).length} routes, internal links, project statuses and public build`,
 );
