@@ -27,6 +27,7 @@ export const systems = [
   [16, "S", "Sulfur", "HIS", 3, "his"],
   [17, "Cl", "Chlorine", "EMR", 3, "emr"],
   [18, "Ar", "Argon", "HIS", 0, "his"],
+  [19, "K", "Potassium", "HIS", 1, "his emr"],
 ].map(([number, symbol, alias, category, status, related]) => {
   const id = String(number).padStart(2, "0");
   return {

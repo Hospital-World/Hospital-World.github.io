@@ -9,9 +9,9 @@ import {
   systemCounts,
   articles,
 } from "./src/content.js";
-assert.equal(Object.keys(routes).length, 36);
-assert.equal(systems.length, 18);
-assert.deepEqual(systemCounts, { HIS: 12, EMR: 3, LIS: 1, PACS: 1, FHIR: 1 });
+assert.equal(Object.keys(routes).length, 37);
+assert.equal(systems.length, 19);
+assert.deepEqual(systemCounts, { HIS: 13, EMR: 3, LIS: 1, PACS: 1, FHIR: 1 });
 const catalog = fs.readFileSync("dist/software/index.html", "utf8");
 assert.ok(catalog.includes(`All<span>${systems.length}</span>`));
 for (const system of systems) {
@@ -51,7 +51,7 @@ for (const article of articles) {
 assert.equal(benchmarks.length, 4);
 assert.deepEqual(
   [0, 1, 2, 3].map((id) => systems.filter((s) => s.status === id).length),
-  [2, 1, 12, 3],
+  [2, 2, 12, 3],
 );
 for (const item of [...systems, ...articles]) {
   for (const id of item.related)
